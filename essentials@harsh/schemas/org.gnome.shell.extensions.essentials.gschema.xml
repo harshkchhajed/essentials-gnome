@@ -18,6 +18,10 @@
       <default>true</default>
       <summary>Display layouts (save/restore, external only, join)</summary>
     </key>
+    <key name="feature-tv-audio" type="b">
+      <default>true</default>
+      <summary>Fire TV speakers switch in the system menu</summary>
+    </key>
 
     <!-- Recent files -->
     <key name="recent-files-shortcut" type="as">

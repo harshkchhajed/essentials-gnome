@@ -48,6 +48,10 @@ set_limits() {   # $1 = PL1 watts, $2 = PL2 watts, $3 = reason
     fi   # on failure: try again next second, quietly
 }
 
+ec_byte() {   # $1 = offset; prints the byte's value, or nothing if unreadable
+    dd if="$EC" bs=1 skip="$1" count=1 status=none 2>/dev/null | od -An -tu1 | tr -d ' '
+}
+
 fix_permissions() {
     # Re-applied periodically: the drivers may load after this service, or be
     # re-bound, which resets the permissions.
@@ -73,15 +77,17 @@ last_drop=$now last_change=$now last_perm=$now prev_adpt=1 ec_ok=1
 while true; do
     printf -v now '%(%s)T' -1
     # One read of the whole EC register file per second (bytes 0..255).
-    ec=()
-    read -r -a ec < <(od -An -tu1 -v -N 256 "$EC" 2>/dev/null | tr '\n' ' ')
-    if (( ${#ec[@]} >= 256 )); then
-        b=${ec[163]}
+    # Exactly the three EC bytes we need. Every EC byte read is an EC
+    # transaction with its own interrupt (GPE 0x6E), so reading the whole
+    # register file (or letting od's buffered read run on) costs ~700
+    # interrupts/s and ~11% of a core; three single bytes cost a few.
+    b=$(ec_byte 163) f1=$(ec_byte 6) f2=$(ec_byte 254)
+    if [ -n "$b" ]; then
         adpt=$(( b >> 7 & 1 )) full=$(( b >> 3 & 1 ))
         (( ec_ok )) || logger -t usbc-power-cap "EC readable again"
         ec_ok=1
         # Fan speeds: EC FANS (0x06) and FA2S (0xFE), in units of 100 RPM.
-        echo "$(( ec[6] * 100 )) $(( ec[254] * 100 ))" > $FANS_OUT.tmp && mv $FANS_OUT.tmp $FANS_OUT
+        echo "$(( ${f1:-0} * 100 )) $(( ${f2:-0} * 100 ))" > $FANS_OUT.tmp && mv $FANS_OUT.tmp $FANS_OUT
     else
         (( ec_ok )) && logger -p warning -t usbc-power-cap \
             "EC unreadable (ec_sys/debugfs?); using kernel adapter status, no fan speeds"

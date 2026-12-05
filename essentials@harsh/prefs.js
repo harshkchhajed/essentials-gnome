@@ -63,6 +63,8 @@ function fillPreferencesWindow(window) {
         'Everything copied this session, with pins (Super+V)'));
     f.add(switchRow(settings, 'feature-display-layout', 'Display layout',
         'Remember monitor arrangements; External Only and Join in the system menu'));
+    f.add(switchRow(settings, 'feature-tv-audio', 'Fire TV speakers',
+        'A switch below Display Layout that sends the laptop\'s sound to the Fire TV (tv-audio on/off)'));
     window.add(features);
 
     const recent = new Adw.PreferencesPage({ title: 'Recent Files', icon_name: 'document-open-recent-symbolic' });

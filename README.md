@@ -10,6 +10,7 @@ A GNOME Shell extension for Ubuntu 22.04 (GNOME 42) that collects a few small th
 | **Recent files** (`Super+R`) | Your latest downloads, screenshots and recently opened files in one menu. A new download or screenshot appears in the top bar for a few minutes: click to open it (or copy the screenshot). **Quick look**: hover a row (or press Space) to preview images, PDFs, videos, Office documents, text and archives. **Drag** a row straight into Chrome, a chat or a folder. Per-row buttons: open with, show in Files, copy file, copy path, move to trash. |
 | **Clipboard history** (`Super+V`) | Everything you copy this session (text and images), like Windows' Win+V. Choosing an item pastes it into the window you were in. Pin items to keep them across restarts. Copies made in password managers are skipped. |
 | **Display layout** | Remembers monitor arrangements per set of monitors and restores them when you plug in, even when the GPU renames ports (common on hybrid-graphics laptops). **External Only** turns the laptop screen off; **Join Displays** brings it back exactly where it was. In the system menu. |
+| **Fire TV speakers** | A switch in the system menu that sends the laptop's sound to a Fire TV. Needs the separate `tv-audio` command in `~/.local/bin` (not part of this repo); without it, turn this feature off in Settings. |
 
 There is also an **Essentials** app in the app grid that opens the settings: one switch per feature plus each feature's options.
 
@@ -101,6 +102,7 @@ essentials@harsh/
     preview.js          quick-look card
     clipboard.js        clipboard history
     displayLayout.js    monitor layouts (Mutter DisplayConfig D-Bus API)
+    tvAudio.js          Fire TV speakers switch (runs ~/.local/bin/tv-audio)
     tooltip.js          hover labels for icon buttons
     scrollMenu.js       scrolling sections for long menus
   helpers/              small separate processes, so slow work never blocks the shell

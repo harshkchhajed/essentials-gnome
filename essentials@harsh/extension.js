@@ -9,6 +9,7 @@
  *   recentFiles    downloads / screenshots / recent files menu, quick look
  *   clipboard      Super+V clipboard history
  *   displayLayout  saved monitor layouts, External Only / Join
+ *   tvAudio        Fire TV speakers switch (runs ~/.local/bin/tv-audio on/off)
  */
 const Main = imports.ui.main;
 const ExtensionUtils = imports.misc.extensionUtils;
@@ -19,6 +20,7 @@ const FEATURES = [
     { key: 'feature-recent-files', module: 'recentFiles', name: 'Recent files' },
     { key: 'feature-clipboard', module: 'clipboard', name: 'Clipboard history' },
     { key: 'feature-display-layout', module: 'displayLayout', name: 'Display layout' },
+    { key: 'feature-tv-audio', module: 'tvAudio', name: 'Fire TV speakers' },
 ];
 
 let settings, changedIds = [];
